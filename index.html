@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desi Delight</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="logo">
+DESI<span>DELIGHT</span>
+</div>
+
+<ul class="nav-links">
+<li><a href="#menu">Menu</a></li>
+<li><a href="#tracking">Track Order</a></li>
+<li><a href="#" id="loginBtn">Login</a></li>
+<li><a href="#" class="cart-btn">🛒 Cart (0)</a></li>
+</ul>
+</nav>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-overlay">
+<div class="login-box">
+<span class="close-btn" id="closeModal">&times;</span>
+<h2 id="form-title">Login</h2>
+
+<form id="loginForm">
+<div class="input-group">
+<input type="email" id="loginEmail" placeholder="Email" required>
+</div>
+
+<div class="input-group">
+<input type="password" id="loginPassword" placeholder="Password" required>
+</div>
+
+<button type="submit" class="btn-login">Login</button>
+</form>
+
+<form id="registerForm" style="display:none;">
+<div class="input-group">
+<input type="text" id="registerName" placeholder="Full Name" required>
+</div>
+
+<div class="input-group">
+<input type="email" id="registerEmail" placeholder="Email" required>
+</div>
+
+<div class="input-group">
+<input type="password" id="registerPassword" placeholder="Password" required>
+</div>
+
+<button type="submit" class="btn-login">Create Account</button>
+</form>
+
+<div class="login-footer">
+<a href="#" id="toggleAccount">Create New Account</a>
+</div>
+</div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+<h1>Taste The Tradition</h1>
+<p>India's favorite delicious meals delivered at your doorstep</p>
+</header>
+
+<!-- MAIN -->
+<main class="main-container">
+
+<section id="menu" class="menu-section">
+<h2 class="section-title">Popular Dishes</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500">
+<div class="food-details">
+<h3>Paneer Samosa</h3>
+<p>Rich creamy paneer samosa</p>
+<div class="card-footer">
+<span class="price">₹120</span>
+<button onclick="addToCart('Paneer Samosa',120)">Add</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500">
+<div class="food-details">
+<h3>Butter Chicken</h3>
+<p>Classic creamy chicken curry</p>
+<div class="card-footer">
+<span class="price">₹350</span>
+<button onclick="addToCart('Butter Chicken',350)">Add</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500">
+<div class="food-details">
+<h3>Margherita Pizza</h3>
+<p>Italian style pizza</p>
+<div class="card-footer">
+<span class="price">₹280</span>
+<button onclick="addToCart('Margherita Pizza',280)">Add</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500">
+<div class="food-details">
+<h3>Burger Combo</h3>
+<p>Cheese burger with fries</p>
+<div class="card-footer">
+<span class="price">₹220</span>
+<button onclick="addToCart('Burger Combo',220)">Add</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CART -->
+<aside class="cart-sidebar">
+<h3>Your Order</h3>
+
+<div id="cart-items" class="cart-list">
+<p>Cart is empty</p>
+</div>
+
+<div class="total-section">
+<span>Total:</span>
+<span id="grand-total">₹0</span>
+</div>
+
+<input type="text" id="deliveryAddress" placeholder="Enter Delivery Address">
+
+<select id="paymentMethod" onchange="showPaymentSection()">
+<option value="UPI">UPI Payment</option>
+<option value="Card">Debit/Credit Card</option>
+<option value="COD">Cash on Delivery</option>
+</select>
+
+<!-- UPI PAYMENT -->
+<div id="upiSection" class="payment-box">
+<h4>Scan QR & Pay</h4>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=yourupi@okaxis&pn=DesiDelight&am=500" class="qr-image">
+<p>UPI ID: yourupi@okaxis</p>
+</div>
+
+<!-- CARD PAYMENT -->
+<div id="cardSection" class="payment-box" style="display:none;">
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="Card Holder Name">
+<input type="text" placeholder="Expiry Date">
+<input type="password" placeholder="CVV">
+</div>
+
+<button class="checkout-btn" onclick="checkout()">Place Order</button>
+</aside>
+
+</main>
+
+<!-- ORDER TRACKING -->
+<section id="tracking" class="tracking-section">
+<h2>Track Your Order</h2>
+<div id="trackingStatus">No active orders</div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="admin-panel">
+<h2>Admin Order Panel</h2>
+<div id="adminOrders"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
